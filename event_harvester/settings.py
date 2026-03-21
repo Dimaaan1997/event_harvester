@@ -1,22 +1,22 @@
 import os
 import time
 
-from pydantic import ConfigDict, Field
-from pydantic_settings import BaseSettings
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    service_name: str = Field(validation_alias="SERVICE_NAME")
-    kafka_url: str = Field(validation_alias="KAFKA_URL")
     START_TIME: float = time.time()
-    app_debug: bool = Field(validation_alias="APP_DEBUG")
+    service_name: str = Field(validation_alias="SERVICE_NAME")
+    app_debug: bool = Field(validation_alias="SERVICE_APP_DEBUG")
 
-    like_topic: str = Field(validation_alias="LIKE_TOPIC")
-    playlist_topic: str = Field(validation_alias="PLAYLIST_TOPIC")
-    listen_topic: str = Field(validation_alias="LISTEN_TOPIC")
+    kafka_url: str = Field(validation_alias="KAFKA_URL")
+    like_topic: str = Field(validation_alias="KAFKA_LIKE_TOPIC")
+    playlist_topic: str = Field(validation_alias="KAFKA_PLAYLIST_TOPIC")
+    listen_topic: str = Field(validation_alias="KAFKA_LISTEN_TOPIC")
 
-    model_config = ConfigDict(
-        env_file=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.env")
+    model_config = SettingsConfigDict(
+        env_file=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.env"),
     )
 
 

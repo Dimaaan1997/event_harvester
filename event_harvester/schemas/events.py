@@ -1,22 +1,19 @@
-from datetime import UTC, datetime
+from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from event_harvester.const import (
+from event_harvester.enums import (
     EventType,
     LikeOperationType,
     ListenOperationType,
     PlaylistOperationType,
 )
-
-
-def utc_now():
-    return datetime.now(tz=UTC)
+from event_harvester.utils.time_utils import utc_now
 
 
 class BaseEvent(BaseModel):
     user_id: int | None = Field(default=None, description="id пользователя")
-    track_id: int = Field(description="ID трека")
+    track_id: int = Field(description="id трека")
     event_time: datetime = Field(default_factory=utc_now)
     event_type: EventType = Field(description="тип события")
     operation_type: str = Field(description="тип операции в событии")
@@ -27,7 +24,7 @@ class LikeEvent(BaseEvent):
 
 
 class PlaylistEvent(BaseEvent):
-    playlist_id: int = Field(description="ID плейлиста")
+    playlist_id: int = Field(description="id плейлиста")
     operation_type: PlaylistOperationType = Field(
         description="тип операции в плейлисте"
     )

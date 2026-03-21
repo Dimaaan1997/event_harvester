@@ -7,9 +7,6 @@ from event_harvester.settings import settings
 
 app = FastAPIOffline(debug=settings.app_debug, lifespan=lifespan)
 
-app.include_router(router)
-
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -18,3 +15,5 @@ app.add_middleware(
     allow_credentials=True,
     expose_headers=["*"],
 )
+
+app.include_router(router)
